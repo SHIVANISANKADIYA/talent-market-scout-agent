@@ -1,0 +1,9 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+.DS_Store
+.idea/
+Joveo_Talent_Agent_Assessment_2624.pdf
