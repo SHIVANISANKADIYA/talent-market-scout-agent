@@ -1,3 +1,4 @@
+ HEAD
 # Talent Market Scout Agent
 
 A human-in-the-loop AI agent, built with LangGraph and LangChain, that turns a hiring
@@ -107,3 +108,6 @@ threading independently of prompt quality:
 ```bash
 python -m tests.test_graph_smoke
 ```
+# talent-market-scout-agent
+AI-powered Talent Market Intelligence Agent using LangGraph, Gemini, Adzuna API and FastAPI.
+ 188f154d2b602180792d349a105851dcf1a25d3d
