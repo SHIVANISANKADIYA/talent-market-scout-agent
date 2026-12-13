@@ -1,0 +1,286 @@
+{
+  "role": "Software Engineer",
+  "location": "Fort Worth, Texas",
+  "summary": "The market for Software Engineer in Fort Worth, Texas features moderate hiring activity with 106 postings analyzed across 53 distinct employers. Note that 83.0 percent of the source-reported salary figures are machine-predicted rather than directly disclosed by employers.",
+  "insights": [
+    {
+      "statement": "Lockheed Martin is the top hiring employer, accounting for 22 of the analyzed postings.",
+      "confidence": "Medium",
+      "postings_backing": 22,
+      "basis": "top_employers"
+    },
+    {
+      "statement": "Java is the most frequently mentioned skill, appearing in 4 postings.",
+      "confidence": "Low",
+      "postings_backing": 4,
+      "basis": "skills"
+    }
+  ],
+  "recommendations": {
+    "suggested_job_title": "Software Engineer",
+    "salary_band_min": 106119.62,
+    "salary_band_max": 173700.0,
+    "salary_band_currency": "USD",
+    "top_skills_to_lead_jd": [
+      "Java",
+      "Azure",
+      "TypeScript",
+      "REST APIs",
+      "Python"
+    ]
+  },
+  "hiring_outlook": {
+    "verdict": "Competitive",
+    "reason": "106 postings across 53 employers -- moderate competition for candidates"
+  },
+  "demand_stats": {
+    "total_postings_analyzed": 106,
+    "duplicates_removed": 44,
+    "date_range_days": 30,
+    "newest_posting_date": "2026-12-12",
+    "oldest_posting_date": "2026-11-13",
+    "postings_per_week": 24.7,
+    "distinct_employers": 53,
+    "top_employers": [
+      {
+        "name": "Lockheed Martin",
+        "count": 22
+      },
+      {
+        "name": "American Airlines Inc",
+        "count": 8
+      },
+      {
+        "name": "Deloitte",
+        "count": 7
+      },
+      {
+        "name": "Jacobs",
+        "count": 4
+      },
+      {
+        "name": "Tek Ninjas",
+        "count": 3
+      },
+      {
+        "name": "PTR Global",
+        "count": 3
+      },
+      {
+        "name": "Torc Robotics",
+        "count": 3
+      },
+      {
+        "name": "The Structures Company",
+        "count": 2
+      },
+      {
+        "name": "Blue Signal Search",
+        "count": 2
+      },
+      {
+        "name": "804 Technology",
+        "count": 2
+      }
+    ],
+    "employer_concentration_pct": 20.8
+  },
+  "compensation_stats": {
+    "currency": "USD",
+    "requested_currency": null,
+    "postings_with_salary": 106,
+    "postings_without_salary": 0,
+    "salary_disclosure_rate_pct": 17.0,
+    "postings_hourly_detected": 0,
+    "postings_annualized_from_hourly": 0,
+    "median_annual_salary": 129200.0,
+    "p25_annual_salary": 106119.62,
+    "p75_annual_salary": 173700.0,
+    "min_annual_salary": 50000.0,
+    "max_annual_salary": 199472.0,
+    "predicted_salary_share_pct": 83.0
+  },
+  "skills": [
+    {
+      "skill": "Java",
+      "postings_mentioning": 4,
+      "pct_of_analyzed": 3.8
+    },
+    {
+      "skill": "Azure",
+      "postings_mentioning": 3,
+      "pct_of_analyzed": 2.8
+    },
+    {
+      "skill": "TypeScript",
+      "postings_mentioning": 3,
+      "pct_of_analyzed": 2.8
+    },
+    {
+      "skill": "REST APIs",
+      "postings_mentioning": 3,
+      "pct_of_analyzed": 2.8
+    },
+    {
+      "skill": "Python",
+      "postings_mentioning": 3,
+      "pct_of_analyzed": 2.8
+    },
+    {
+      "skill": "Kotlin",
+      "postings_mentioning": 2,
+      "pct_of_analyzed": 1.9
+    },
+    {
+      "skill": "C#",
+      "postings_mentioning": 2,
+      "pct_of_analyzed": 1.9
+    },
+    {
+      "skill": "Angular",
+      "postings_mentioning": 2,
+      "pct_of_analyzed": 1.9
+    },
+    {
+      "skill": "C++",
+      "postings_mentioning": 2,
+      "pct_of_analyzed": 1.9
+    },
+    {
+      "skill": "SAP Ariba",
+      "postings_mentioning": 2,
+      "pct_of_analyzed": 1.9
+    },
+    {
+      "skill": "C",
+      "postings_mentioning": 1,
+      "pct_of_analyzed": 0.9
+    },
+    {
+      "skill": "Linux",
+      "postings_mentioning": 1,
+      "pct_of_analyzed": 0.9
+    },
+    {
+      "skill": "Siebel",
+      "postings_mentioning": 1,
+      "pct_of_analyzed": 0.9
+    },
+    {
+      "skill": "Azure Functions",
+      "postings_mentioning": 1,
+      "pct_of_analyzed": 0.9
+    },
+    {
+      "skill": "Dynamics 365",
+      "postings_mentioning": 1,
+      "pct_of_analyzed": 0.9
+    },
+    {
+      "skill": "Kafka",
+      "postings_mentioning": 1,
+      "pct_of_analyzed": 0.9
+    },
+    {
+      "skill": "MongoDB",
+      "postings_mentioning": 1,
+      "pct_of_analyzed": 0.9
+    },
+    {
+      "skill": "Kubernetes",
+      "postings_mentioning": 1,
+      "pct_of_analyzed": 0.9
+    },
+    {
+      "skill": ".NET Core",
+      "postings_mentioning": 1,
+      "pct_of_analyzed": 0.9
+    },
+    {
+      "skill": "ASP.NET Core",
+      "postings_mentioning": 1,
+      "pct_of_analyzed": 0.9
+    },
+    {
+      "skill": "SQL",
+      "postings_mentioning": 1,
+      "pct_of_analyzed": 0.9
+    },
+    {
+      "skill": "Generative AI",
+      "postings_mentioning": 1,
+      "pct_of_analyzed": 0.9
+    },
+    {
+      "skill": "SAP",
+      "postings_mentioning": 1,
+      "pct_of_analyzed": 0.9
+    },
+    {
+      "skill": "SharePoint",
+      "postings_mentioning": 1,
+      "pct_of_analyzed": 0.9
+    },
+    {
+      "skill": "iOS",
+      "postings_mentioning": 1,
+      "pct_of_analyzed": 0.9
+    },
+    {
+      "skill": "Go",
+      "postings_mentioning": 1,
+      "pct_of_analyzed": 0.9
+    },
+    {
+      "skill": "STRIDE",
+      "postings_mentioning": 1,
+      "pct_of_analyzed": 0.9
+    },
+    {
+      "skill": "PASTA",
+      "postings_mentioning": 1,
+      "pct_of_analyzed": 0.9
+    },
+    {
+      "skill": "SAP PI/PO",
+      "postings_mentioning": 1,
+      "pct_of_analyzed": 0.9
+    },
+    {
+      "skill": "Google Cloud Platform",
+      "postings_mentioning": 1,
+      "pct_of_analyzed": 0.9
+    },
+    {
+      "skill": "Epic",
+      "postings_mentioning": 1,
+      "pct_of_analyzed": 0.9
+    },
+    {
+      "skill": "PE License",
+      "postings_mentioning": 1,
+      "pct_of_analyzed": 0.9
+    },
+    {
+      "skill": "AS9100",
+      "postings_mentioning": 1,
+      "pct_of_analyzed": 0.9
+    },
+    {
+      "skill": "FAA",
+      "postings_mentioning": 1,
+      "pct_of_analyzed": 0.9
+    }
+  ],
+  "run_notes": {
+    "questions_asked": [],
+    "answers_given": {},
+    "postings_analyzed": 106,
+    "broaden_attempts": 0,
+    "assumptions": [
+      "Fetched 150 raw postings, removed 44 duplicates, kept 106.",
+      "Analyzed 106 postings in 3 skill-extraction batch(es)."
+    ],
+    "errors_encountered": []
+  }
+}

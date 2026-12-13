@@ -1,0 +1,553 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Talent Market Scout | AI Market Intelligence</title>
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Inter, Arial, sans-serif;
+            background: #f5f7fb;
+            color: #172033;
+        }
+
+        header {
+            background: #111827;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand { font-size: 20px; font-weight: 700; }
+        .brand span { color: #60a5fa; }
+
+        .tag {
+            font-size: 12px;
+            color: #bfdbfe;
+            border: 1px solid #374151;
+            padding: 7px 12px;
+            border-radius: 20px;
+        }
+
+        main {
+            max-width: 1050px;
+            margin: 55px auto;
+            padding: 0 20px;
+        }
+
+        .hero { text-align: center; margin-bottom: 35px; }
+        .hero h1 { font-size: 36px; margin-bottom: 12px; }
+        .hero p { color: #64748b; line-height: 1.6; }
+
+        .panel {
+            background: white;
+            padding: 30px;
+            border-radius: 14px;
+            border: 1px solid #e5eaf2;
+            box-shadow: 0 8px 30px rgba(15,23,42,.04);
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #d8deea;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus { border-color: #2563eb; }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 14px 22px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 18px;
+        }
+
+        button:hover { background: #1d4ed8; }
+        button:disabled { opacity: .6; cursor: wait; }
+
+        .status { margin-top: 18px; color: #475569; }
+        .hidden { display: none; }
+
+        .question { margin: 20px 0; }
+
+        pre {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 9px;
+            border: 1px solid #e2e8f0;
+            line-height: 1.65;
+            font-family: inherit;
+        }
+
+        .section-title { margin-top: 0; }
+        footer {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 13px;
+            padding: 30px;
+        }
+
+        @media(max-width: 600px) {
+            .hero h1 { font-size: 28px; }
+            .panel { padding: 20px; }
+            header { padding: 18px 5%; }
+        }
+        
+.report-content {
+    color: #263247;
+    line-height: 1.7;
+}
+
+.report-content h1 {
+    font-size: 27px;
+    color: #111827;
+    margin: 0 0 22px;
+}
+
+.report-content h2 {
+    font-size: 19px;
+    color: #172554;
+    border-bottom: 1px solid #e5eaf2;
+    padding-bottom: 10px;
+    margin-top: 30px;
+}
+
+.report-content h3 {
+    font-size: 16px;
+    margin-top: 22px;
+}
+
+.report-content p {
+    color: #526176;
+}
+
+.report-content ul {
+    padding-left: 22px;
+}
+
+.report-content li {
+    margin: 8px 0;
+}
+
+.report-content strong {
+    color: #172033;
+}
+
+.report-content .insight {
+    background: #f1f5ff;
+    border-left: 4px solid #3b82f6;
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin: 12px 0;
+}
+
+.report-content .skill-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+}
+
+.report-content .skill-item {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 12px;
+}
+
+.report-content .skill-count {
+    color: #2563eb;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.report-content .report-note {
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+    padding: 14px;
+    border-radius: 8px;
+    color: #9a3412;
+    margin-top: 15px;
+}
+
+.report-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px;
+    margin: 22px 0;
+}
+
+.stat-card {
+    padding: 18px;
+    background: #f8faff;
+    border: 1px solid #e0e8f5;
+    border-radius: 12px;
+}
+
+.stat-card .stat-value {
+    font-size: 27px;
+    font-weight: 750;
+    color: #1d4ed8;
+}
+
+.stat-card .stat-label {
+    font-size: 13px;
+    color: #64748b;
+    margin-top: 5px;
+}
+
+.skill-row {
+    margin: 15px 0;
+}
+
+.skill-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.skill-track {
+    height: 9px;
+    background: #e8edf5;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.skill-fill {
+    height: 100%;
+    background: #3b82f6;
+    border-radius: 20px;
+}
+
+.report-content .report-note {
+    line-height: 1.6;
+}
+
+@media(max-width: 600px) {
+    .report-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+    </style>
+</head>
+<body>
+    <header>
+        <div class="brand">Talent Market <span>Scout</span></div>
+        <div class="tag">AI-Powered Market Intelligence</div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Explore the Talent Market</h1>
+            <p>
+                Analyze hiring demand, employer activity, compensation
+                and in-demand skills using AI.
+            </p>
+        </section>
+
+        <section class="panel">
+            <h2 class="section-title">Start Market Analysis</h2>
+            <form id="analysisForm">
+                <label for="request">Job Role and Location</label>
+                <input
+                    id="request"
+                    placeholder="e.g. Software Engineer, Fort Worth, Texas"
+                    required
+                    minlength="3"
+                >
+                <button id="analyzeBtn" type="submit">Analyze Market</button>
+            </form>
+            <div id="status" class="status" role="status"></div>
+        </section>
+
+        <section id="clarificationPanel" class="panel hidden">
+            <h2>Additional Information</h2>
+            <p>Please answer these questions to refine your analysis.</p>
+            <form id="clarificationForm">
+                <div id="questions"></div>
+                <button id="submitAnswers" type="submit">Submit Answers</button>
+            </form>
+        </section>
+
+        <section id="reportPanel" class="panel hidden">
+            <h2>Talent Market Report</h2>
+            <div id="report" class="report-content"></div>
+            <button id="newAnalysis" type="button">New Analysis</button>
+        </section>
+    </main>
+
+    <footer>Talent Market Scout Agent · Powered by LangGraph and Gemini</footer>
+
+    <script>
+        let currentSessionId = null;
+
+        const statusBox = document.getElementById("status");
+        const analyzeBtn = document.getElementById("analyzeBtn");
+        const clarificationPanel = document.getElementById("clarificationPanel");
+        const reportPanel = document.getElementById("reportPanel");
+
+        function setLoading(message) {
+            statusBox.textContent = message;
+            analyzeBtn.disabled = true;
+        }
+
+        function setReady(message = "") {
+            statusBox.textContent = message;
+            analyzeBtn.disabled = false;
+        }
+        
+function escapeHTML(value) {
+    return value.replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+function renderMarkdown(markdown) {
+    const lines = markdown.split("\n");
+    let html = "";
+    let inList = false;
+
+    function closeList() {
+        if (inList) {
+            html += "</ul>";
+            inList = false;
+        }
+    }
+
+    function inlineFormat(text) {
+        return escapeHTML(text).replace(
+            /\*\*(.*?)\*\*/g,
+            "<strong>$1</strong>"
+        );
+    }
+
+    for (const line of lines) {
+        const trimmed = line.trim();
+
+        if (!trimmed) {
+            closeList();
+            continue;
+        }
+
+        if (trimmed.startsWith("# ")) {
+            closeList();
+            html += `<h1>${inlineFormat(trimmed.slice(2))}</h1>`;
+        } else if (trimmed.startsWith("## ")) {
+            closeList();
+            html += `<h2>${inlineFormat(trimmed.slice(3))}</h2>`;
+        } else if (trimmed.startsWith("### ")) {
+            closeList();
+            html += `<h3>${inlineFormat(trimmed.slice(4))}</h3>`;
+        } else if (trimmed.startsWith("- ")) {
+            const content = trimmed.slice(2);
+
+            if (!inList) {
+                html += "<ul>";
+                inList = true;
+            }
+
+            if (content.includes("[High]") ||
+                content.includes("[Medium]") ||
+                content.includes("[Low]")) {
+                html += `<li class="insight">${inlineFormat(content)}</li>`;
+            } else {
+                html += `<li>${inlineFormat(content)}</li>`;
+            }
+        } else {
+            closeList();
+            html += `<p>${inlineFormat(trimmed)}</p>`;
+        }
+    }
+
+    closeList();
+    return html;
+}
+       
+function renderDashboard(markdown) {
+    const postings = markdown.match(/(\d+)\s+postings analyzed/i);
+    const employers = markdown.match(/(\d+)\s+distinct employers/i);
+    const disclosure = markdown.match(/Employer-disclosed salary rate:\s*([\d.]+%)/i);
+    const topSkill = markdown.match(/## Top Skills([\s\S]*?)(?=\n## |$)/i);
+
+    const stats = [
+        ["Job Postings", postings ? postings[1] : "N/A"],
+        ["Employers", employers ? employers[1] : "N/A"],
+        ["Top Skill", topSkill?.[1].match(/-\s*([^:]+):/)?.[1] || "N/A"],
+        ["Salary Disclosure", disclosure ? disclosure[1] : "N/A"]
+    ];
+
+    const cards = `
+        <div class="report-stats">
+            ${stats.map(([label, value]) => `
+                <div class="stat-card">
+                    <div class="stat-value">${escapeHTML(String(value))}</div>
+                    <div class="stat-label">${label}</div>
+                </div>
+            `).join("")}
+        </div>
+    `;
+
+    let skillChart = "";
+
+    if (topSkill) {
+        const skills = [...topSkill[1].matchAll(
+            /-\s*([^:]+):\s*([\d,]+)\s+postings\s*\(([\d.]+)%\)/g
+        )].slice(0, 5);
+
+        if (skills.length) {
+            const maxCount = Math.max(...skills.map(s => Number(s[2].replace(/,/g, ""))));
+
+            skillChart = `
+                <h2>Top Skills at a Glance</h2>
+                ${skills.map(skill => {
+                    const name = skill[1].trim();
+                    const count = Number(skill[2].replace(/,/g, ""));
+                    const percentage = Number(skill[3]);
+                    const width = maxCount ? count / maxCount * 100 : 0;
+
+                    return `
+                        <div class="skill-row">
+                            <div class="skill-header">
+                                <strong>${escapeHTML(name)}</strong>
+                                <span>${count} postings · ${percentage}%</span>
+                            </div>
+                            <div class="skill-track">
+                                <div class="skill-fill" style="width:${width}%"></div>
+                            </div>
+                        </div>
+                    `;
+                }).join("")}
+            `;
+        }
+    }
+
+    return cards + skillChart + renderMarkdown(markdown);
+}
+
+
+        function showResult(data) {
+            if (data.status === "needs_clarification") {
+                currentSessionId = data.session_id;
+                const container = document.getElementById("questions");
+                container.replaceChildren();
+
+                data.questions.forEach((question, index) => {
+                    const wrapper = document.createElement("div");
+                    wrapper.className = "question";
+
+                    const label = document.createElement("label");
+                    label.textContent = question;
+
+                    const input = document.createElement("input");
+                    input.name = `q${index + 1}`;
+                    input.required = true;
+                    input.placeholder = "Enter your answer";
+
+                    wrapper.append(label, input);
+                    container.appendChild(wrapper);
+                });
+
+                clarificationPanel.classList.remove("hidden");
+                setReady("A few details are needed before analysis.");
+                return;
+            }
+
+            if (data.status === "completed") {
+                clarificationPanel.classList.add("hidden");
+                reportPanel.classList.remove("hidden");
+                document.getElementById("report").innerHTML=renderDashboard(data.markdown);
+                setReady("Analysis completed successfully.");
+                reportPanel.scrollIntoView({ behavior: "smooth" });
+            }
+        }
+
+        document.getElementById("analysisForm").addEventListener("submit", async (event) => {
+            event.preventDefault();
+            clarificationPanel.classList.add("hidden");
+            reportPanel.classList.add("hidden");
+            setLoading("Analyzing the talent market. This may take a few minutes...");
+
+            try {
+                const response = await fetch("/api/analyze", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        raw_request: document.getElementById("request").value
+                    })
+                });
+
+                const data = await response.json();
+                if (!response.ok) throw new Error(data.detail || "Analysis failed.");
+                showResult(data);
+            } catch (error) {
+                setReady("Error: " + error.message);
+            }
+        });
+
+        document.getElementById("clarificationForm").addEventListener("submit", async (event) => {
+            event.preventDefault();
+            const formData = new FormData(event.target);
+            const answers = Object.fromEntries(formData.entries());
+
+            document.getElementById("submitAnswers").disabled = true;
+            statusBox.textContent = "Resuming your analysis...";
+
+            try {
+                const response = await fetch("/api/clarify", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        session_id: currentSessionId,
+                        answers: answers
+                    })
+                });
+
+                const data = await response.json();
+                if (!response.ok) throw new Error(data.detail || "Could not resume analysis.");
+                showResult(data);
+            } catch (error) {
+                setReady("Error: " + error.message);
+            } finally {
+                document.getElementById("submitAnswers").disabled = false;
+            }
+        });
+
+        document.getElementById("newAnalysis").addEventListener("click", () => {
+            currentSessionId = null;
+            document.getElementById("request").value = "";
+            document.getElementById("clarificationForm").reset();
+            clarificationPanel.classList.add("hidden");
+            reportPanel.classList.add("hidden");
+            setReady("Ready for a new analysis.");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+    </script>
+</body>
+</html>

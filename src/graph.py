@@ -40,7 +40,14 @@ def build_graph():
         "intake", route_is_clear, {"clarify": "clarify", "plan_search": "plan_search"}
     )
     builder.add_edge("clarify", "merge_answers")
-    builder.add_edge("merge_answers", "plan_search")
+    builder.add_conditional_edges(
+    "merge_answers",
+    route_is_clear,
+    {
+        "clarify": "clarify",
+        "plan_search": "plan_search",
+    },
+ )
     builder.add_edge("plan_search", "fetch_llm")
 
     builder.add_conditional_edges(

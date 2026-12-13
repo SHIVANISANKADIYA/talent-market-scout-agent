@@ -1,0 +1,253 @@
+{
+  "role": "Software Engineer",
+  "location": "Hyderabad",
+  "summary": "The market for Software Engineers in Hyderabad shows a diverse employer base with moderate activity over the analyzed period. Salary disclosure rates are low, making direct compensation benchmarking reliant on a small subset of postings.",
+  "insights": [
+    {
+      "statement": "Microsoft Corporation leads employer demand with 5 postings.",
+      "confidence": "Low",
+      "postings_backing": 5,
+      "basis": "top_employers"
+    },
+    {
+      "statement": "Java is the most frequently mentioned skill, appearing in 5 postings.",
+      "confidence": "Low",
+      "postings_backing": 5,
+      "basis": "skills"
+    },
+    {
+      "statement": "Salary is disclosed in only 4 out of the 76 analyzed postings.",
+      "confidence": "Low",
+      "postings_backing": 4,
+      "basis": "compensation_stats"
+    }
+  ],
+  "recommendations": {
+    "suggested_job_title": "Software Engineer",
+    "salary_band_min": 159360.0,
+    "salary_band_max": 3000000.0,
+    "salary_band_currency": "INR",
+    "top_skills_to_lead_jd": [
+      "Java",
+      "React",
+      "Agentic AI",
+      ".NET",
+      "Angular"
+    ]
+  },
+  "hiring_outlook": {
+    "verdict": "Competitive",
+    "reason": "76 postings across 59 employers -- moderate competition for candidates"
+  },
+  "demand_stats": {
+    "total_postings_analyzed": 76,
+    "duplicates_removed": 24,
+    "date_range_days": 30,
+    "newest_posting_date": "2026-12-12",
+    "oldest_posting_date": "2026-11-12",
+    "postings_per_week": 17.7,
+    "distinct_employers": 59,
+    "top_employers": [
+      {
+        "name": "Microsoft Corporation",
+        "count": 5
+      },
+      {
+        "name": "PrimeTalentBridge",
+        "count": 4
+      },
+      {
+        "name": "TriNet",
+        "count": 3
+      },
+      {
+        "name": "MSD",
+        "count": 2
+      },
+      {
+        "name": "Cornerstone OnDemand",
+        "count": 2
+      },
+      {
+        "name": "Zuddl",
+        "count": 2
+      },
+      {
+        "name": "SimCorp",
+        "count": 2
+      },
+      {
+        "name": "Palo Alto Networks",
+        "count": 2
+      },
+      {
+        "name": "Deliveroo",
+        "count": 2
+      },
+      {
+        "name": "Vertex",
+        "count": 2
+      }
+    ],
+    "employer_concentration_pct": 6.6
+  },
+  "compensation_stats": {
+    "currency": "INR",
+    "requested_currency": null,
+    "postings_with_salary": 4,
+    "postings_without_salary": 72,
+    "salary_disclosure_rate_pct": 5.3,
+    "postings_hourly_detected": 1,
+    "postings_annualized_from_hourly": 1,
+    "median_annual_salary": 1050000.0,
+    "p25_annual_salary": 159360.0,
+    "p75_annual_salary": 3000000.0,
+    "min_annual_salary": 12480.0,
+    "max_annual_salary": 3500000.0,
+    "predicted_salary_share_pct": 0.0
+  },
+  "skills": [
+    {
+      "skill": "Java",
+      "postings_mentioning": 5,
+      "pct_of_analyzed": 6.6
+    },
+    {
+      "skill": "React",
+      "postings_mentioning": 3,
+      "pct_of_analyzed": 3.9
+    },
+    {
+      "skill": "Agentic AI",
+      "postings_mentioning": 2,
+      "pct_of_analyzed": 2.6
+    },
+    {
+      "skill": ".NET",
+      "postings_mentioning": 2,
+      "pct_of_analyzed": 2.6
+    },
+    {
+      "skill": "Angular",
+      "postings_mentioning": 2,
+      "pct_of_analyzed": 2.6
+    },
+    {
+      "skill": "Spring Boot",
+      "postings_mentioning": 2,
+      "pct_of_analyzed": 2.6
+    },
+    {
+      "skill": "C#",
+      "postings_mentioning": 2,
+      "pct_of_analyzed": 2.6
+    },
+    {
+      "skill": "TypeScript",
+      "postings_mentioning": 2,
+      "pct_of_analyzed": 2.6
+    },
+    {
+      "skill": "Golang",
+      "postings_mentioning": 1,
+      "pct_of_analyzed": 1.3
+    },
+    {
+      "skill": "AWS",
+      "postings_mentioning": 1,
+      "pct_of_analyzed": 1.3
+    },
+    {
+      "skill": "ASP.NET Core",
+      "postings_mentioning": 1,
+      "pct_of_analyzed": 1.3
+    },
+    {
+      "skill": "DAPPER",
+      "postings_mentioning": 1,
+      "pct_of_analyzed": 1.3
+    },
+    {
+      "skill": "PeopleSoft SCM",
+      "postings_mentioning": 1,
+      "pct_of_analyzed": 1.3
+    },
+    {
+      "skill": "Azure",
+      "postings_mentioning": 1,
+      "pct_of_analyzed": 1.3
+    },
+    {
+      "skill": "SAP ABAP",
+      "postings_mentioning": 1,
+      "pct_of_analyzed": 1.3
+    },
+    {
+      "skill": "DevSecOps",
+      "postings_mentioning": 1,
+      "pct_of_analyzed": 1.3
+    },
+    {
+      "skill": "Cloud Security",
+      "postings_mentioning": 1,
+      "pct_of_analyzed": 1.3
+    },
+    {
+      "skill": "REST APIs",
+      "postings_mentioning": 1,
+      "pct_of_analyzed": 1.3
+    },
+    {
+      "skill": "Microservices",
+      "postings_mentioning": 1,
+      "pct_of_analyzed": 1.3
+    },
+    {
+      "skill": "HTML5",
+      "postings_mentioning": 1,
+      "pct_of_analyzed": 1.3
+    },
+    {
+      "skill": "CSS3",
+      "postings_mentioning": 1,
+      "pct_of_analyzed": 1.3
+    },
+    {
+      "skill": "RxJS",
+      "postings_mentioning": 1,
+      "pct_of_analyzed": 1.3
+    },
+    {
+      "skill": "NgRx",
+      "postings_mentioning": 1,
+      "pct_of_analyzed": 1.3
+    },
+    {
+      "skill": "Google Cloud Platform",
+      "postings_mentioning": 1,
+      "pct_of_analyzed": 1.3
+    },
+    {
+      "skill": "Python",
+      "postings_mentioning": 1,
+      "pct_of_analyzed": 1.3
+    }
+  ],
+  "run_notes": {
+    "questions_asked": [
+      "What specific type of engineer are you looking for, such as software, civil, or mechanical?",
+      "Could you please specify a city or metro area in Texas rather than the whole state?"
+    ],
+    "answers_given": {
+      "q1": "software",
+      "q2": "hyderabad"
+    },
+    "postings_analyzed": 76,
+    "broaden_attempts": 0,
+    "assumptions": [
+      "Fetched 100 raw postings, removed 24 duplicates, kept 76.",
+      "Analyzed 76 postings in 2 skill-extraction batch(es)."
+    ],
+    "errors_encountered": []
+  }
+}

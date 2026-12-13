@@ -19,12 +19,12 @@ def brief_to_markdown(brief: MarketBrief) -> str:
     lines.append("## Recommendations")
     r = brief.recommendations
     band = (
-        f"{r.salary_band_min:,.0f}-{r.salary_band_max:,.0f} {r.salary_band_currency}"
-        if r.salary_band_min and r.salary_band_max
-        else "insufficient data"
+    f"{r.salary_band_min:,.0f}-{r.salary_band_max:,.0f} {r.salary_band_currency}"
+    if r.salary_band_min is not None and r.salary_band_max is not None
+    else "insufficient data"
     )
     lines.append(f"- **Suggested title:** {r.suggested_job_title}")
-    lines.append(f"- **Salary band:** {band}")
+    lines.append(f"- **Indicative source-reported salary range:** {band}")
     lines.append(f"- **Top skills to lead the JD with:** {', '.join(r.top_skills_to_lead_jd)}")
     lines.append("")
 
@@ -42,21 +42,55 @@ def brief_to_markdown(brief: MarketBrief) -> str:
         lines.append(f"- Top employers: {top}")
     lines.append("")
 
+
     c = brief.compensation_stats
     lines.append("## Compensation")
-    lines.append(f"- Disclosure rate: {c.salary_disclosure_rate_pct}% ({c.postings_with_salary}/{c.postings_with_salary + c.postings_without_salary} postings)")
-    if c.median_annual_salary:
+    total_salary_postings = c.postings_with_salary + c.postings_without_salary
+
+    lines.append(
+        f"- Employer-disclosed salary rate: {c.salary_disclosure_rate_pct}% "
+        f"({round(c.salary_disclosure_rate_pct * total_salary_postings / 100)}/"
+        f"{total_salary_postings} postings)"
+    )
+    lines.append(
+        f"- Postings with salary information: {c.postings_with_salary}"
+    )
+    lines.append(
+        f"- Postings without salary information: {c.postings_without_salary}"
+    )
+
+    if c.median_annual_salary is not None:
         lines.append(
-            f"- Median: {c.median_annual_salary:,.0f} {c.currency}/yr "
-            f"(P25-P75: {c.p25_annual_salary:,.0f}-{c.p75_annual_salary:,.0f})"
+            f"- Median source-reported salary figure: "
+            f"{c.median_annual_salary:,.0f} {c.currency}"
+        )
+        lines.append(
+            f"- Source-reported P25-P75 range: "
+            f"{c.p25_annual_salary:,.0f}-{c.p75_annual_salary:,.0f} "
+            f"{c.currency}"
+        )
+        lines.append(
+            f"- Source-reported minimum-maximum: "
+            f"{c.min_annual_salary:,.0f}-{c.max_annual_salary:,.0f} "
+            f"{c.currency}"
         )
     else:
-        lines.append("- No disclosed salary data available")
-    if c.postings_hourly_detected:
-        lines.append(f"- {c.postings_hourly_detected} postings had hourly pay, annualized for these stats")
+        lines.append("- No salary figures available")
+
+    lines.append(
+        f"- {c.predicted_salary_share_pct}% of salary-bearing postings "
+        f"have Adzuna-predicted salary figures."
+    )
+    lines.append(
+        "- Important: Adzuna does not provide a reliable pay-period field "
+        "in the data used here. Figures are not assumed to be annual or hourly."
+    )
+
     if c.requested_currency:
-        lines.append(f"- Note: figures are in {c.currency}; user requested {c.requested_currency} (no conversion performed)")
-    lines.append(f"- {c.predicted_salary_share_pct}% of salaried postings are Adzuna-predicted, not employer-disclosed")
+        lines.append(
+            f"- Figures are in {c.currency}; user requested "
+            f"{c.requested_currency}. No currency conversion performed."
+        )
     lines.append("")
 
     lines.append("## Top Skills")

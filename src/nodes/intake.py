@@ -35,6 +35,7 @@ def intake_node(state: AgentState) -> dict:
     return {
         "role": result.role,
         "location": result.location,
+        "requested_location": result.location,
         "seniority": result.seniority,
         "remote_or_onsite": result.remote_or_onsite,
         "currency": result.currency,

@@ -157,6 +157,7 @@ class AgentState(TypedDict):
     raw_request: str
     role: str | None
     location: str | None
+    requested_location: str | None
     seniority: str | None
     remote_or_onsite: str | None
     currency: str | None

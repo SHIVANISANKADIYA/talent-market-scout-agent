@@ -16,6 +16,7 @@ def _initial_state(raw_request: str) -> dict:
         "raw_request": raw_request,
         "role": None,
         "location": None,
+        "requested_location": None,
         "seniority": None,
         "remote_or_onsite": None,
         "currency": None,

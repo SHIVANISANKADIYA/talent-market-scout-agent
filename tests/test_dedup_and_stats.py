@@ -76,19 +76,30 @@ def test_demand_stats_employer_concentration():
     assert stats.employer_concentration_pct == 50.0
 
 
-def test_compensation_hourly_detection_and_disclosure_rate():
-    postings = [
-        _posting("1", salary_min=40, salary_max=60),  # hourly range -> annualized
-        _posting("2", salary_min=800000, salary_max=1000000),  # already annual
-        _posting("3", salary_min=None, salary_max=None),  # no salary
-    ]
-    stats = compute_compensation_stats(postings, currency="INR", requested_currency=None)
 
+def test_compensation_salary_disclosure_and_no_hourly_guessing():
+    postings = [
+        _posting("1", salary_min=40, salary_max=60, predicted=False),
+        _posting("2", salary_min=800000, salary_max=1000000, predicted=True),
+        _posting("3", salary_min=None, salary_max=None),
+    ]
+
+    stats = compute_compensation_stats(
+        postings, currency="INR", requested_currency=None
+    )
+
+    # Both disclosed and predicted salaries count as salary-bearing.
     assert stats.postings_with_salary == 2
     assert stats.postings_without_salary == 1
-    assert stats.postings_hourly_detected == 1
-    assert stats.median_annual_salary is not None
 
+    # Only the non-predicted salary counts as employer-disclosed.
+    assert stats.salary_disclosure_rate_pct == 33.3
+    assert stats.predicted_salary_share_pct == 50.0
+
+    # Low values must not be automatically multiplied by 2080.
+    assert stats.postings_hourly_detected == 0
+    assert stats.postings_annualized_from_hourly == 0
+    assert stats.min_annual_salary == 50.0
 
 if __name__ == "__main__":
     tests = [v for k, v in list(globals().items()) if k.startswith("test_")]

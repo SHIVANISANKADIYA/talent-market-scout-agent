@@ -11,7 +11,7 @@ from collections import defaultdict
 
 from pydantic import BaseModel
 
-from src.config import ANNUAL_HOURS, BATCH_SIZE, HOURLY_SALARY_THRESHOLD
+from src.config import BATCH_SIZE
 from src.llm import get_model
 from src.state import AgentState, CompensationStats, DemandStats, EmployerCount, Posting, SkillCount
 
@@ -35,13 +35,78 @@ like "communication" or "teamwork". Return every distinct skill you find, with h
 many of the given postings mention it."""
 
 
-def _annualized_salary(posting: Posting) -> tuple[float | None, bool]:
-    values = [v for v in (posting.salary_min, posting.salary_max) if v is not None]
-    if not values:
-        return None, False
-    raw = sum(values) / len(values)
-    is_hourly = raw < HOURLY_SALARY_THRESHOLD
-    return (raw * ANNUAL_HOURS if is_hourly else raw), is_hourly
+
+def compute_compensation_stats(
+    postings: list[Posting], currency: str, requested_currency: str | None
+) -> CompensationStats:
+    total = len(postings)
+
+    # Keep source-reported salary figures unchanged.
+    # Only non-predicted salaries are used for the main salary statistics.
+    disclosed_values: list[float] = []
+    with_salary = 0
+    predicted_count = 0
+
+    for p in postings:
+        values = [
+            value
+            for value in (p.salary_min, p.salary_max)
+            if value is not None and value > 0
+        ]
+
+        if not values:
+            continue
+
+        with_salary += 1
+
+        if p.salary_is_predicted:
+            predicted_count += 1
+        else:
+            disclosed_values.append(sum(values) / len(values))
+
+    without_salary = total - with_salary
+
+    disclosed_count = len(disclosed_values)
+
+    disclosure_rate = (
+        round(disclosed_count / total * 100, 1) if total else 0.0
+    )
+
+    predicted_share = (
+        round(predicted_count / with_salary * 100, 1)
+        if with_salary else 0.0
+    )
+
+    median = p25 = p75 = mn = mx = None
+
+    if disclosed_values:
+        median = round(statistics.median(disclosed_values), 2)
+        mn = round(min(disclosed_values), 2)
+        mx = round(max(disclosed_values), 2)
+
+        if len(disclosed_values) >= 2:
+            quantiles = statistics.quantiles(disclosed_values, n=4)
+            p25 = round(quantiles[0], 2)
+            p75 = round(quantiles[2], 2)
+        else:
+            p25 = p75 = median
+
+    return CompensationStats(
+        currency=currency,
+        requested_currency=requested_currency if requested_currency != currency else None,
+        postings_with_salary=with_salary,
+        postings_without_salary=without_salary,
+        salary_disclosure_rate_pct=disclosure_rate,
+        postings_hourly_detected=0,
+        postings_annualized_from_hourly=0,
+        median_annual_salary=median,
+        p25_annual_salary=p25,
+        p75_annual_salary=p75,
+        min_annual_salary=mn,
+        max_annual_salary=mx,
+        predicted_salary_share_pct=predicted_share,
+    )
+
 
 
 def compute_demand_stats(postings: list[Posting], date_range_days: int, duplicates_removed: int) -> DemandStats:
@@ -72,58 +137,6 @@ def compute_demand_stats(postings: list[Posting], date_range_days: int, duplicat
         top_employers=top_employers,
         employer_concentration_pct=round(top_count / total * 100, 1) if total else 0.0,
     )
-
-
-def compute_compensation_stats(
-    postings: list[Posting], currency: str, requested_currency: str | None
-) -> CompensationStats:
-    total = len(postings)
-    annualized: list[float] = []
-    hourly_count = 0
-    predicted_count = 0
-    with_salary = 0
-
-    for p in postings:
-        annual, is_hourly = _annualized_salary(p)
-        if annual is None:
-            continue
-        with_salary += 1
-        annualized.append(annual)
-        if is_hourly:
-            hourly_count += 1
-        if p.salary_is_predicted:
-            predicted_count += 1
-
-    without_salary = total - with_salary
-    disclosure_rate = round(with_salary / total * 100, 1) if total else 0.0
-    predicted_share = round(predicted_count / with_salary * 100, 1) if with_salary else 0.0
-
-    median = p25 = p75 = mn = mx = None
-    if annualized:
-        median = round(statistics.median(annualized), 2)
-        mn, mx = round(min(annualized), 2), round(max(annualized), 2)
-        if len(annualized) >= 2:
-            quantiles = statistics.quantiles(annualized, n=4)
-            p25, p75 = round(quantiles[0], 2), round(quantiles[2], 2)
-        else:
-            p25 = p75 = median
-
-    return CompensationStats(
-        currency=currency,
-        requested_currency=requested_currency if requested_currency != currency else None,
-        postings_with_salary=with_salary,
-        postings_without_salary=without_salary,
-        salary_disclosure_rate_pct=disclosure_rate,
-        postings_hourly_detected=hourly_count,
-        postings_annualized_from_hourly=hourly_count,
-        median_annual_salary=median,
-        p25_annual_salary=p25,
-        p75_annual_salary=p75,
-        min_annual_salary=mn,
-        max_annual_salary=mx,
-        predicted_salary_share_pct=predicted_share,
-    )
-
 
 def extract_skills_batched(postings: list[Posting]) -> list[SkillCount]:
     if not postings:

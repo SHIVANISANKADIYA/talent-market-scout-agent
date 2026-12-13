@@ -1,0 +1,231 @@
+{
+  "role": "Data Analyst",
+  "location": "Bangalore, India",
+  "summary": "The market for Data Analysts in Bangalore, India exhibits moderate hiring activity with 99 postings analyzed across 77 distinct employers over a 30-day period. Salary transparency is notably low at 7.1 percent, though the available data indicates a median annual salary of 1,450,000 INR. Top technical requirements lean toward foundational database and data engineering tools such as Databricks, ETL, and SQL.",
+  "insights": [
+    {
+      "statement": "Amazon is the most active hiring employer with 7 postings.",
+      "confidence": "Low",
+      "postings_backing": 7,
+      "basis": "top_employers"
+    },
+    {
+      "statement": "Databricks and ETL are the most frequently mentioned skills, each appearing in 4 postings.",
+      "confidence": "Low",
+      "postings_backing": 4,
+      "basis": "skills"
+    },
+    {
+      "statement": "SQL is mentioned across 3 postings in the analyzed dataset.",
+      "confidence": "Low",
+      "postings_backing": 3,
+      "basis": "skills"
+    },
+    {
+      "statement": "Only 7 out of 99 analyzed postings disclose salary information.",
+      "confidence": "Low",
+      "postings_backing": 7,
+      "basis": "compensation_stats"
+    }
+  ],
+  "recommendations": {
+    "suggested_job_title": "Data Analyst",
+    "salary_band_min": 1100000.0,
+    "salary_band_max": 1700000.0,
+    "salary_band_currency": "INR",
+    "top_skills_to_lead_jd": [
+      "Databricks",
+      "ETL",
+      "SQL",
+      "AWS"
+    ]
+  },
+  "hiring_outlook": {
+    "verdict": "Competitive",
+    "reason": "99 postings across 77 employers -- moderate competition for candidates"
+  },
+  "demand_stats": {
+    "total_postings_analyzed": 99,
+    "duplicates_removed": 1,
+    "date_range_days": 30,
+    "newest_posting_date": "2026-12-12",
+    "oldest_posting_date": "2026-11-12",
+    "postings_per_week": 23.1,
+    "distinct_employers": 77,
+    "top_employers": [
+      {
+        "name": "Amazon",
+        "count": 7
+      },
+      {
+        "name": "Eurofins GSC IT DC",
+        "count": 3
+      },
+      {
+        "name": "Brillio",
+        "count": 3
+      },
+      {
+        "name": "ADCI - Karnataka",
+        "count": 3
+      },
+      {
+        "name": "Smiths Detection",
+        "count": 2
+      },
+      {
+        "name": "India’s first online school",
+        "count": 2
+      },
+      {
+        "name": "Euromonitor",
+        "count": 2
+      },
+      {
+        "name": "HyrHub",
+        "count": 2
+      },
+      {
+        "name": "RGBSI",
+        "count": 2
+      },
+      {
+        "name": "JPMorganChase",
+        "count": 2
+      }
+    ],
+    "employer_concentration_pct": 7.1
+  },
+  "compensation_stats": {
+    "currency": "INR",
+    "requested_currency": null,
+    "postings_with_salary": 7,
+    "postings_without_salary": 92,
+    "salary_disclosure_rate_pct": 7.1,
+    "postings_hourly_detected": 0,
+    "postings_annualized_from_hourly": 0,
+    "median_annual_salary": 1450000.0,
+    "p25_annual_salary": 1100000.0,
+    "p75_annual_salary": 1700000.0,
+    "min_annual_salary": 600000.0,
+    "max_annual_salary": 1950000.0,
+    "predicted_salary_share_pct": 0.0
+  },
+  "skills": [
+    {
+      "skill": "Databricks",
+      "postings_mentioning": 4,
+      "pct_of_analyzed": 4.0
+    },
+    {
+      "skill": "ETL",
+      "postings_mentioning": 4,
+      "pct_of_analyzed": 4.0
+    },
+    {
+      "skill": "SQL",
+      "postings_mentioning": 3,
+      "pct_of_analyzed": 3.0
+    },
+    {
+      "skill": "AWS",
+      "postings_mentioning": 2,
+      "pct_of_analyzed": 2.0
+    },
+    {
+      "skill": "Power BI",
+      "postings_mentioning": 1,
+      "pct_of_analyzed": 1.0
+    },
+    {
+      "skill": "DAX",
+      "postings_mentioning": 1,
+      "pct_of_analyzed": 1.0
+    },
+    {
+      "skill": "Power Query",
+      "postings_mentioning": 1,
+      "pct_of_analyzed": 1.0
+    },
+    {
+      "skill": "UPI",
+      "postings_mentioning": 1,
+      "pct_of_analyzed": 1.0
+    },
+    {
+      "skill": "PL/SQL",
+      "postings_mentioning": 1,
+      "pct_of_analyzed": 1.0
+    },
+    {
+      "skill": "SAP",
+      "postings_mentioning": 1,
+      "pct_of_analyzed": 1.0
+    },
+    {
+      "skill": "Azure",
+      "postings_mentioning": 1,
+      "pct_of_analyzed": 1.0
+    },
+    {
+      "skill": "Python",
+      "postings_mentioning": 1,
+      "pct_of_analyzed": 1.0
+    },
+    {
+      "skill": "Salesforce",
+      "postings_mentioning": 1,
+      "pct_of_analyzed": 1.0
+    },
+    {
+      "skill": "PySpark",
+      "postings_mentioning": 1,
+      "pct_of_analyzed": 1.0
+    },
+    {
+      "skill": "Azure Logic Apps",
+      "postings_mentioning": 1,
+      "pct_of_analyzed": 1.0
+    },
+    {
+      "skill": "Oracle EBS",
+      "postings_mentioning": 1,
+      "pct_of_analyzed": 1.0
+    },
+    {
+      "skill": "Informatica Cloud Data Integration",
+      "postings_mentioning": 1,
+      "pct_of_analyzed": 1.0
+    },
+    {
+      "skill": "Azure Data Factory",
+      "postings_mentioning": 1,
+      "pct_of_analyzed": 1.0
+    },
+    {
+      "skill": "Spark",
+      "postings_mentioning": 1,
+      "pct_of_analyzed": 1.0
+    },
+    {
+      "skill": "Excel VBA",
+      "postings_mentioning": 1,
+      "pct_of_analyzed": 1.0
+    }
+  ],
+  "run_notes": {
+    "questions_asked": [
+      "Could you please specify a supported country for the location, such as India?"
+    ],
+    "answers_given": {
+      "q1": "India"
+    },
+    "postings_analyzed": 99,
+    "broaden_attempts": 0,
+    "assumptions": [
+      "Fetched 100 raw postings, removed 1 duplicates, kept 99.",
+      "Analyzed 99 postings in 2 skill-extraction batch(es)."
+    ],
+    "errors_encountered": []
+  }
+}

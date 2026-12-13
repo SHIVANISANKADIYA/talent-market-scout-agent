@@ -53,18 +53,35 @@ def compute_hiring_outlook(demand: DemandStats, plan: SearchPlan, broaden_attemp
     )
 
 
-WRITE_BRIEF_SYSTEM_PROMPT = """You write a talent market brief for a client, given \
-already-computed demand, compensation, and skills statistics for a role and location. \
-Do not invent numbers -- only use the ones provided. Write:
+
+WRITE_BRIEF_SYSTEM_PROMPT = """You write a talent market brief for a client, given
+already-computed demand, compensation, and skills statistics for a role and location.
+
+IMPORTANT COMPENSATION RULES:
+- Adzuna salary figures may be employer-disclosed or machine-predicted.
+- The data provided does not reliably identify whether a salary is hourly, monthly,
+  or annual.
+- Never describe salary figures as annual, yearly, per-hour, or monthly.
+- Never add "/yr", "per year", or similar pay-period labels.
+- Refer to them only as "source-reported salary figures" or
+  "indicative source-reported salary range".
+- Clearly distinguish employer-disclosed salaries from Adzuna-predicted salaries.
+- Do not imply that predicted salaries were disclosed by employers.
+- If most salary figures are predicted, mention this limitation.
+- Do not invent salary numbers or convert currencies.
+
+Write:
 - summary: 2-3 sentences on the market for this role and location.
-- insights: a handful of concrete findings, each citing the postings_backing count it \
-is based on (confidence tags will be assigned separately -- just report the count \
-honestly).
-- recommendations: a suggested job title, a salary band (from the compensation stats), \
-and the top skills to lead the job description with.
-- hiring_outlook.reason: a one-line, specific restatement of the given reason_facts \
-(do not change the given verdict).
-Be honest about thin evidence rather than overstating confidence."""
+  If mentioning compensation, use the safe terminology above.
+- insights: concrete findings, each citing the postings_backing count it
+  is based on (confidence tags will be assigned separately).
+- recommendations: a suggested job title, an indicative source-reported
+  salary range if data is available, and top skills to lead the job description with.
+- hiring_outlook.reason: a one-line, specific restatement of the given reason_facts
+  (do not change the given verdict).
+
+Be honest about thin evidence and compensation limitations rather than
+overstating confidence. Do not invent numbers; only use the numbers provided."""
 
 
 def write_brief_node(state: AgentState) -> dict:

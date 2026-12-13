@@ -31,8 +31,6 @@ MAX_POSTINGS = 400
 
 # Below this many local-currency units, a salary figure is treated as hourly rather
 # than annual and is annualized for stats purposes only (raw posting fields untouched).
-HOURLY_SALARY_THRESHOLD = 1000
-ANNUAL_HOURS = 2080
 
 # Confidence-tag thresholds: number of postings backing an insight.
 CONFIDENCE_HIGH_MIN = 30
