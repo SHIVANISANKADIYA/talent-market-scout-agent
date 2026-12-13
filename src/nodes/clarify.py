@@ -7,14 +7,23 @@ stay side-effect-free.
 """
 
 from langgraph.types import interrupt
-
 from src.llm import get_model
 from src.state import AgentState, IntakeResult
-
 def clarify_node(state: AgentState) -> dict:
     answers = interrupt({"questions": state["clarifying_questions"]})
-    return {"clarifying_answers": answers}
 
+    history = [
+        {
+            "question": question,
+            "answer": answers.get(f"q{i + 1}", ""),
+        }
+        for i, question in enumerate(state["clarifying_questions"])
+    ]
+
+    return {
+        "clarifying_answers": answers,
+        "clarification_history": history,
+    }
 MERGE_SYSTEM_PROMPT = """You update a hiring request using the user's clarification answers.
 
 IMPORTANT LOCATION RULES:

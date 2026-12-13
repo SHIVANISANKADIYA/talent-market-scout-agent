@@ -25,15 +25,25 @@ class _SkillBatchResult(BaseModel):
     skills: list[_SkillTally]
 
 
-SKILL_SYSTEM_PROMPT = """You extract the skills employers want from a batch of job \
-postings (title + a short description snippet, each). Count each skill once per \
-posting even if mentioned multiple times in that posting. Merge obvious \
-spelling/naming variants into one canonical name (e.g. "Postgres" and "PostgreSQL" -> \
-"PostgreSQL"; "JS" and "JavaScript" -> "JavaScript"). Only report concrete \
-technologies, tools, methodologies, or certifications -- not generic soft-skill words \
-like "communication" or "teamwork". Return every distinct skill you find, with how \
-many of the given postings mention it."""
+SKILL_SYSTEM_PROMPT = """You extract job-relevant professional skills from job postings.
 
+The requested role will be provided with each batch.
+
+Rules:
+1. Extract only concrete skills explicitly mentioned in the posting.
+2. Prioritize skills directly relevant to the requested role and its discipline.
+3. Do not include skills from unrelated disciplines just because they appear in a posting.
+4. For civil engineering, relevant examples include AutoCAD, Civil 3D, Revit,
+   MicroStation, GIS, structural analysis, surveying, geotechnical engineering,
+   stormwater management, and project management.
+5. Do not classify general IT infrastructure, cloud platforms, or unrelated
+   electronics technologies as civil engineering skills unless the posting
+   explicitly connects them to the role.
+6. Count each skill once per posting.
+7. Merge obvious spelling and naming variants.
+8. Do not invent skills or infer skills that are not explicitly mentioned.
+
+Return concrete skills and the number of postings mentioning each skill."""
 
 
 def compute_compensation_stats(
@@ -138,7 +148,9 @@ def compute_demand_stats(postings: list[Posting], date_range_days: int, duplicat
         employer_concentration_pct=round(top_count / total * 100, 1) if total else 0.0,
     )
 
-def extract_skills_batched(postings: list[Posting]) -> list[SkillCount]:
+def extract_skills_batched(
+    postings: list[Posting], role: str
+) -> list[SkillCount]:
     if not postings:
         return []
 
@@ -155,7 +167,11 @@ def extract_skills_batched(postings: list[Posting]) -> list[SkillCount]:
         result: _SkillBatchResult = model.invoke(
             [
                 ("system", SKILL_SYSTEM_PROMPT),
-                ("human", f"{len(batch)} postings:\n\n{listing_text}"),
+                (
+                    "human",
+                    f"Requested role: {role}\n"
+                    f"{len(batch)} postings:\n\n{listing_text}",
+                ),
             ]
         )
         for tally in result.skills:
@@ -190,7 +206,7 @@ def analyze_market_node(state: AgentState) -> dict:
     }.get(plan.country_code, plan.country_code.upper())
 
     compensation = compute_compensation_stats(postings, country_currency, state.get("currency"))
-    skills = extract_skills_batched(postings)
+    skills = extract_skills_batched(postings, state["role"] or "unspecified role")
 
     notes = [f"Analyzed {len(postings)} postings in {math.ceil(len(postings) / BATCH_SIZE)} skill-extraction batch(es)."]
     if compensation.requested_currency:

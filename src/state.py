@@ -166,6 +166,7 @@ class AgentState(TypedDict):
     is_clear: bool
     clarifying_questions: list[str]
     clarifying_answers: dict[str, str]
+    clarification_history: Annotated[list, _append]
     broaden_attempts: int
 
     # Working evidence

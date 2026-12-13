@@ -69,6 +69,10 @@ IMPORTANT COMPENSATION RULES:
 - Do not imply that predicted salaries were disclosed by employers.
 - If most salary figures are predicted, mention this limitation.
 - Do not invent salary numbers or convert currencies.
+- Do not include salary figures, salary ranges, compensation amounts, or pay rates in the         summary or recommendations.
+- Do not generate or suggest a salary band.
+- Compensation statistics are presented separately by the report renderer.
+- Never infer an annual or hourly salary from source-reported figures.
 
 Write:
 - summary: 2-3 sentences on the market for this role and location.
@@ -109,7 +113,16 @@ def write_brief_node(state: AgentState) -> dict:
             ("human", context),
         ]
     )
-
+    # Do not present an unreliable salary recommendation.
+        # Generate the summary from verified statistics, not LLM-generated prose.
+    brief.summary = (
+        f"The {state['role']} market in {state['location']} contains "
+        f"{demand.total_postings_analyzed} analyzed job postings across "
+        f"{demand.distinct_employers} distinct employers. "
+        "The report summarizes hiring demand, employer activity, and "
+        "role-relevant skills based on the available job postings."
+    )
+    brief.recommendations.salary_band_max = None
     # The LLM only supplies prose -- every classification is recomputed here so it's
     # always traceable to the real counts, never left to the model's arithmetic.
     for insight in brief.insights:
@@ -121,8 +134,13 @@ def write_brief_node(state: AgentState) -> dict:
     brief.role = state["role"] or brief.role
     brief.location = state["location"] or brief.location
     brief.run_notes = RunNotes(
-        questions_asked=state["clarifying_questions"],
-        answers_given=state["clarifying_answers"],
+        questions_asked=[
+            item["question"] for item in state["clarification_history"]
+        ],
+        answers_given={
+            f"q{i + 1}": item["answer"]
+            for i, item in enumerate(state["clarification_history"])
+        },
         postings_analyzed=demand.total_postings_analyzed,
         broaden_attempts=state["broaden_attempts"],
         assumptions=[n for n in state["run_notes"] if n],

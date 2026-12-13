@@ -1,55 +1,57 @@
 # Talent Market Brief: Data Analyst -- Bangalore, India
 
 ## Summary
-The market for Data Analysts in Bangalore, India exhibits moderate hiring activity with 99 postings analyzed across 77 distinct employers over a 30-day period. Salary transparency is notably low at 7.1 percent, though the available data indicates a median annual salary of 1,450,000 INR. Top technical requirements lean toward foundational database and data engineering tools such as Databricks, ETL, and SQL.
+The market for Data Analyst roles in Bangalore, India exhibits moderate hiring activity with multiple distinct employers posting opportunities. Compensation details have a low disclosure rate, so any evaluation should rely cautiously on the limited source-reported salary figures available.
 
 ## Insights
-- **[Low]** Amazon is the most active hiring employer with 7 postings. (7 postings)
-- **[Low]** Databricks and ETL are the most frequently mentioned skills, each appearing in 4 postings. (4 postings)
-- **[Low]** SQL is mentioned across 3 postings in the analyzed dataset. (3 postings)
-- **[Low]** Only 7 out of 99 analyzed postings disclose salary information. (7 postings)
+- **[Low]** Amazon is the most prominent employer with 7 active postings. (7 postings)
+- **[Low]** Only a small fraction of total postings disclose salary figures, with a disclosure rate of 6.1%. (6 postings)
+- **[Low]** Databricks is the most frequently mentioned skill, appearing in 5 postings. (5 postings)
 
 ## Recommendations
 - **Suggested title:** Data Analyst
-- **Salary band:** 1,100,000-1,700,000 INR
-- **Top skills to lead the JD with:** Databricks, ETL, SQL, AWS
+- **Indicative source-reported salary range:** 600,000-1,950,000 INR
+- **Top skills to lead the JD with:** Databricks, Power BI, SQL, Azure, ETL
 
 ## Hiring Outlook
-**Competitive** -- 99 postings across 77 employers -- moderate competition for candidates
+**Competitive** -- 98 postings across 78 employers -- moderate competition for candidates
 
 ## Demand & Volume
-- 99 postings analyzed (1 duplicates removed)
-- 23.1 postings/week over the last 30 days
-- 77 distinct employers, top employer concentration 7.1%
+- 98 postings analyzed (2 duplicates removed)
+- 22.9 postings/week over the last 30 days
+- 78 distinct employers, top employer concentration 7.1%
 - Top employers: Amazon (7), Eurofins GSC IT DC (3), Brillio (3), ADCI - Karnataka (3), Smiths Detection (2)
 
 ## Compensation
-- Disclosure rate: 7.1% (7/99 postings)
-- Median: 1,450,000 INR/yr (P25-P75: 1,100,000-1,700,000)
-- 0.0% of salaried postings are Adzuna-predicted, not employer-disclosed
+- Employer-disclosed salary rate: 6.1% (6/98 postings)
+- Postings with salary information: 6
+- Postings without salary information: 92
+- Median source-reported salary figure: 1,525,000 INR
+- Source-reported P25-P75 range: 975,000-1,762,500 INR
+- Source-reported minimum-maximum: 600,000-1,950,000 INR
+- 0.0% of salary-bearing postings have Adzuna-predicted salary figures.
+- Important: Adzuna does not provide a reliable pay-period field in the data used here. Figures are not assumed to be annual or hourly.
 
 ## Top Skills
-- Databricks: 4 postings (4.0%)
-- ETL: 4 postings (4.0%)
-- SQL: 3 postings (3.0%)
+- Databricks: 5 postings (5.1%)
+- Power BI: 4 postings (4.1%)
+- SQL: 4 postings (4.1%)
+- Azure: 4 postings (4.1%)
+- ETL: 4 postings (4.1%)
+- Python: 3 postings (3.1%)
+- PySpark: 3 postings (3.1%)
 - AWS: 2 postings (2.0%)
-- Power BI: 1 postings (1.0%)
+- Azure Data Factory: 2 postings (2.0%)
 - DAX: 1 postings (1.0%)
 - Power Query: 1 postings (1.0%)
-- UPI: 1 postings (1.0%)
 - PL/SQL: 1 postings (1.0%)
 - SAP: 1 postings (1.0%)
-- Azure: 1 postings (1.0%)
-- Python: 1 postings (1.0%)
 - Salesforce: 1 postings (1.0%)
-- PySpark: 1 postings (1.0%)
-- Azure Logic Apps: 1 postings (1.0%)
+- Logic Apps: 1 postings (1.0%)
 
 ## Run Notes
-**Questions asked:**
-- Could you please specify a supported country for the location, such as India? -> India
-- Postings analyzed: 99
+- Postings analyzed: 98
 - Broaden attempts: 0
 **Assumptions:**
-- Fetched 100 raw postings, removed 1 duplicates, kept 99.
-- Analyzed 99 postings in 2 skill-extraction batch(es).
+- Fetched 100 raw postings, removed 2 duplicates, kept 98.
+- Analyzed 98 postings in 2 skill-extraction batch(es).

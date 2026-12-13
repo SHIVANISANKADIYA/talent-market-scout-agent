@@ -18,11 +18,7 @@ def brief_to_markdown(brief: MarketBrief) -> str:
 
     lines.append("## Recommendations")
     r = brief.recommendations
-    band = (
-    f"{r.salary_band_min:,.0f}-{r.salary_band_max:,.0f} {r.salary_band_currency}"
-    if r.salary_band_min is not None and r.salary_band_max is not None
-    else "insufficient data"
-    )
+    band = "Not reported (pay period is not reliably identified)"
     lines.append(f"- **Suggested title:** {r.suggested_job_title}")
     lines.append(f"- **Indicative source-reported salary range:** {band}")
     lines.append(f"- **Top skills to lead the JD with:** {', '.join(r.top_skills_to_lead_jd)}")
@@ -67,11 +63,6 @@ def brief_to_markdown(brief: MarketBrief) -> str:
         lines.append(
             f"- Source-reported P25-P75 range: "
             f"{c.p25_annual_salary:,.0f}-{c.p75_annual_salary:,.0f} "
-            f"{c.currency}"
-        )
-        lines.append(
-            f"- Source-reported minimum-maximum: "
-            f"{c.min_annual_salary:,.0f}-{c.max_annual_salary:,.0f} "
             f"{c.currency}"
         )
     else:

@@ -1,7 +1,11 @@
-**Q:** What specific type of engineer are you looking for, such as software, civil, or mechanical?
+**Q:** What specific discipline of engineering are you looking for (e.g. software, mechanical, civil)?
 
-**A:** software
+**A:** civil
 
 **Q:** Could you please specify a city or metro area in Texas rather than the whole state?
 
-**A:** hyderabad
+**A:** i donnot know
+
+**Q:** Could you please select a specific city or metro area in Texas, such as Austin, Dallas, Houston, or San Antonio?
+
+**A:** austin

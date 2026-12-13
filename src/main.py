@@ -23,6 +23,7 @@ def _initial_state(raw_request: str) -> dict:
         "is_clear": False,
         "clarifying_questions": [],
         "clarifying_answers": {},
+        "clarification_history": [],
         "broaden_attempts": 0,
         "search_plan": None,
         "fetch_messages": [],
