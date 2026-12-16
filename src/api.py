@@ -4,6 +4,7 @@
 import uuid
 
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from langgraph.types import Command
 from pathlib import Path
@@ -17,6 +18,17 @@ app = FastAPI(
     title="Talent Market Scout Agent",
     description="AI-powered talent market analysis using LangGraph and Adzuna.",
     version="1.0.0",
+)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "https://shivanisankadiya.github.io",
+        "http://localhost:5500",
+        "http://127.0.0.1:5500",
+    ],
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Content-Type"],
 )
 @app.get("/", include_in_schema=False)
 def home():
@@ -84,6 +96,8 @@ def format_result(result: dict, session_id: str) -> dict:
         "status": "completed",
         "session_id": session_id,
         "brief": brief.model_dump(mode="json"),
+        "postings": [posting.model_dump(mode="json") for posting in result.get("postings", [])],
+        "duplicates_removed": result.get("duplicates_removed", 0),
         "markdown": brief_to_markdown(brief),
     }
 

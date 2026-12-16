@@ -193,6 +193,8 @@ The CLI writes the following artifacts into the specified output directory:
 | `POST /api/clarify` | Submits clarification answers and resumes analysis |
 | `GET /docs` | Interactive API documentation |
 
+Completed `/api/analyze` responses include the deduplicated `postings` array and `duplicates_removed` count alongside the market brief. CORS permits the CareerSpace GitHub Pages origin so its browser client can call the hosted agent. Each posting includes its Adzuna redirect URL; application submission remains on the linked employer or listing site.
+
 ## Sample Runs
 
 The repository includes two example scenarios:
